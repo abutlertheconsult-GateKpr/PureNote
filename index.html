@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#4453b8">
+<meta name="theme-color" content="#151515">
 <title>PureNote</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -132,15 +132,18 @@ body:has(main.editing) #mtop{padding-right:60px}
 .phead{padding-right:48px}
 @media(max-width:750px){body.more #tabs{min-height:0;padding-right:8px}}
 @media print{#logo{display:none}}
-#ribbon{display:contents}#shade,#grip{display:none}
+#ribbon{display:contents}#shade,#shead{display:none}
 @media(max-width:750px){
 #logo{left:8px;right:auto}
 #tabs{padding-left:60px;padding-right:8px}
 body:has(main.editing) #mtop{padding-left:58px;padding-right:8px}
 .phead{padding-right:0;padding-left:44px}
 body.more #shade{display:block;position:fixed;inset:0;background:#0009;z-index:13}
-body.more #ribbon{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;height:55vh;z-index:14;background:var(--side);border-radius:20px 20px 0 0}
-body.more #grip{display:block;flex:none;width:60px;height:5px;border-radius:3px;background:var(--mute);margin:10px auto}
+body.more #ribbon{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;height:var(--sheet,55dvh);z-index:14;background:var(--side);border-radius:20px 20px 0 0}
+body.more #shead{display:flex;flex:none;align-items:center;gap:8px;padding:2px 8px}
+#grip{flex:1;height:36px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize}#grip i{width:60px;height:5px;border-radius:3px;background:var(--mute)}
+#shead svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}#spin.on{color:var(--acc)}#spin.on svg{fill:currentColor}
+body.more.pin{padding-bottom:var(--sheet)}body.more.pin #shade{display:none!important}body.more.pin #mbar{display:none!important}
 body.more #tabs{display:flex;flex:none;justify-content:space-around;padding:0 6px 8px;border-bottom:1px solid var(--line);background:none;min-height:0}
 body.more #tools{display:flex;flex:1;min-height:0;max-height:none;overflow:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:none;align-content:flex-start;padding:10px}
 #tools [data-panel]{width:100%;align-content:flex-start;gap:8px}
@@ -158,7 +161,7 @@ body.more #shade{display:block;position:fixed;inset:0;background:#0009;z-index:1
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ico span{font-size:11px;line-height:1.2}#fav.faved svg{fill:#e0a800;stroke:#e0a800}
 @media(max-width:750px){
-body.more #tools{display:block!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.more #ribbon #tools{display:block!important;flex:1 1 0!important;min-height:0!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #tools [data-panel]{display:flex;flex-wrap:wrap}#tools [data-panel].hide{display:none}
 #tools [data-panel="File"]{display:grid;grid-template-columns:repeat(3,1fr)}#tools [data-panel="File"].hide{display:none}
 #tools [data-panel="File"] .ico{text-align:center;padding:10px 4px}
@@ -180,6 +183,10 @@ body.dark #pages .row.on{background:var(--sel)}
 .ov p:last-child{display:flex;gap:8px;justify-content:flex-end;margin-bottom:0}#dlgOk{background:var(--acc);color:var(--page);font-weight:600}
 .twist{display:inline-block;width:22px;text-align:center;margin-right:2px}
 #dlgSel{width:100%;border-color:var(--line)}
+#edit{position:fixed;inset:0;z-index:35;background:var(--page);display:flex;flex-direction:column;padding:10px}
+#ebar{display:flex;flex-wrap:wrap;gap:4px}#edone{background:var(--acc);color:var(--page);font-weight:600}#edit p{margin:6px 0;color:var(--mute);font-size:13px}
+#estage{position:relative;align-self:center;min-height:0;max-width:100%;overflow:auto}#ecan{display:block;max-width:100%;max-height:70vh;touch-action:none;cursor:crosshair}
+#ebox{position:absolute;border:2px dashed #fff;outline:2px solid #000;pointer-events:none}#body img[alt=""]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -197,7 +204,7 @@ body.dark #pages .row.on{background:var(--sel)}
 <button class="hide" id="import">Import</button>
 <input id="file" type="file" accept=".json" hidden>
 </header>
-<div id="shade"></div><div id="ribbon"><div id="grip"></div><div id="tabs"><button data-tab="File">File</button><button data-tab="Home">Home</button><button data-tab="Insert">Insert</button><button data-tab="Draw">Draw</button><button data-tab="View">View</button></div><div id="tools"><button id="back">‹ Pages</button><div data-panel="File"><button id="saveNow">Save</button><button id="saveCopy">Save as copy</button><button id="savePage">Save as file</button><button data-go="newPage">New page</button><button data-go="newFolder">New folder</button><button data-go="newSub">New subfolder</button><button data-go="movePage">Move page</button><button data-go="moveFolder">Move folder</button><button data-go="renFolder">Rename folder</button><button data-go="delFolder">Delete folder</button><button data-go="delPage">Delete page</button><button data-go="backup">Back up</button><button data-go="import">Import</button><button id="print">Print / PDF</button></div><div data-panel="Home"><button data-cmd="undo">Undo</button><button data-cmd="redo">Redo</button><select id="style" aria-label="Style"><option value="">Style</option><option value="div">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select><select id="font" aria-label="Font"><option value="">Font</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select><select id="size" aria-label="Size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Huge</option></select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button class="dot" data-color="#d62828" style="background:#d62828" aria-label="Red text"></button><button class="dot" data-color="#1565d8" style="background:#1565d8" aria-label="Blue text"></button><button class="dot" data-color="#e0a800" style="background:#e0a800" aria-label="Yellow text"></button><button data-color="">Default color</button><button id="mark">Highlight</button><button data-cmd="justifyLeft" title="Left">Left</button><button data-cmd="justifyCenter" title="Center">Center</button><button data-cmd="justifyRight" title="Right">Right</button><button data-cmd="justifyFull" title="Justify">Justify</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><select id="lh" aria-label="Line spacing"><option value="">Line spacing</option><option value="1">Tight</option><option value="1.4">Normal</option><option value="2">Wide</option><option value="2.6">Extra wide</option></select><button id="check">☐ Checkbox</button><button id="tags">Tags</button><button id="fav"></button></div><div data-panel="Insert"><button id="iTable">Table</button><button id="iPicture">Picture</button><button id="iFile">File</button><button id="iLink">Link</button><button id="iDate">Date</button><button id="iMeeting">Meeting</button><button id="iIcon">Icons</button><button id="recVoice">Record voice</button><button id="recScreen">Record screen</button><input id="pic" type="file" accept="image/*" hidden><input id="att" type="file" hidden></div><div data-panel="Draw"><button data-tool="">Type</button><button data-tool="pen">Pen</button><button data-tool="line">Line</button><button data-tool="arrow">Arrow</button><button data-tool="box">Box</button><button data-tool="erase">Eraser</button><input id="ink" type="color" value="#1565d8" aria-label="Drawing color"><button id="unshape">Undo shape</button></div><div data-panel="View"><button id="popout">Pop out floating note</button><button data-go="theme">Light / dark</button><button id="panels">Show / hide side panels</button><button id="zout">Zoom −</button><button id="zin">Zoom +</button><button id="todos">To-dos page</button></div></div>
+<div id="shade"></div><div id="ribbon"><div id="shead"><button id="spin" aria-pressed="false" aria-label="Pin menu in place" title="Pin"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg></button><div id="grip" tabindex="0" role="separator" aria-label="Drag to change the menu height"><i></i></div><button id="sclose" aria-label="Close menu" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="tabs"><button data-tab="File">File</button><button data-tab="Home">Home</button><button data-tab="Insert">Insert</button><button data-tab="Draw">Draw</button><button data-tab="View">View</button></div><div id="tools"><button id="back">‹ Pages</button><div data-panel="File"><button id="saveNow">Save</button><button id="saveCopy">Save as copy</button><button id="savePage">Save as file</button><button data-go="newPage">New page</button><button data-go="newFolder">New folder</button><button data-go="newSub">New subfolder</button><button data-go="movePage">Move page</button><button data-go="moveFolder">Move folder</button><button data-go="renFolder">Rename folder</button><button data-go="delFolder">Delete folder</button><button data-go="delPage">Delete page</button><button data-go="backup">Back up</button><button data-go="import">Import</button><button id="print">Print / PDF</button></div><div data-panel="Home"><button data-cmd="undo">Undo</button><button data-cmd="redo">Redo</button><select id="style" aria-label="Style"><option value="">Style</option><option value="div">Normal</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select><select id="font" aria-label="Font"><option value="">Font</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select><select id="size" aria-label="Size"><option value="">Size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Huge</option></select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button class="dot" data-color="#d62828" style="background:#d62828" aria-label="Red text"></button><button class="dot" data-color="#1565d8" style="background:#1565d8" aria-label="Blue text"></button><button class="dot" data-color="#e0a800" style="background:#e0a800" aria-label="Yellow text"></button><button data-color="">Default color</button><button id="mark">Highlight</button><button data-cmd="justifyLeft" title="Left">Left</button><button data-cmd="justifyCenter" title="Center">Center</button><button data-cmd="justifyRight" title="Right">Right</button><button data-cmd="justifyFull" title="Justify">Justify</button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><select id="lh" aria-label="Line spacing"><option value="">Line spacing</option><option value="1">Tight</option><option value="1.4">Normal</option><option value="2">Wide</option><option value="2.6">Extra wide</option></select><button id="check">☐ Checkbox</button><button id="tags">Tags</button><button id="fav"></button></div><div data-panel="Insert"><button id="iTable">Table</button><button id="iPicture">Picture</button><button id="iShot">Screenshot</button><button id="iFile">File</button><button id="iLink">Link</button><button id="iDate">Date</button><button id="iMeeting">Meeting</button><button id="iIcon">Icons</button><button id="recVoice">Record voice</button><button id="recScreen">Record screen</button><input id="pic" type="file" accept="image/*" hidden><input id="att" type="file" hidden></div><div data-panel="Draw"><button data-tool="">Type</button><button data-tool="pen">Pen</button><button data-tool="line">Line</button><button data-tool="arrow">Arrow</button><button data-tool="box">Box</button><button data-tool="erase">Eraser</button><input id="ink" type="color" value="#1565d8" aria-label="Drawing color"><button id="unshape">Undo shape</button></div><div data-panel="View"><button id="popout">Pop out floating note</button><button data-go="theme">Light / dark</button><button id="panels">Show / hide side panels</button><button id="zout">Zoom −</button><button id="zin">Zoom +</button><button id="todos">To-dos page</button></div></div>
 </div>
 <div id="icons" class="hide"><div class="bar"><input id="iq" type="search" placeholder="Search icons" aria-label="Search icons"><input id="ic" type="color" value="#4453b8" aria-label="Icon color"><select id="is" aria-label="Icon size"><option value="24">Small</option><option value="48" selected>Medium</option><option value="96">Large</option></select><button id="ix">Close</button></div><div id="igrid"></div></div>
 <button id="stop" class="hide">■ Stop recording</button><div id="player" class="hide"><div id="media"></div><button id="pdl">Download</button><button id="pclose">Close</button></div><div id="toast" class="hide" role="status">Saved</div>
@@ -206,6 +213,7 @@ body.dark #pages .row.on{background:var(--sel)}
 <div id="panel" class="hide" role="dialog" aria-label="Panel"><div class="phead"><h2 id="ptitle"></h2><button id="pnew">+ New meeting</button><button id="pshut">Close</button></div><div id="pbody"></div></div>
 <div id="ask" class="hide" role="dialog" aria-label="Save unnamed page"><div><h3>Save this unnamed page?</h3><p id="asktext"></p><input id="askName" placeholder="Name it (optional)" aria-label="Page name"><label for="askFolder">Folder</label><select id="askFolder"></select><p><button id="askDrop">Discard</button><button id="askSave">Save</button></p></div></div>
 <div id="dlg" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="dlgMsg"><div><p id="dlgMsg"></p><input id="dlgIn" aria-labelledby="dlgMsg"><select id="dlgSel" aria-labelledby="dlgMsg"></select><p><button id="dlgNo">Cancel</button><button id="dlgOk">OK</button></p></div></div>
+<div id="edit" class="hide" role="dialog" aria-label="Edit picture"><div id="ebar"><button data-e="crop">Crop</button><button data-e="pixel">Pixelate</button><button data-e="blur">Blur</button><button data-e="black">Black out</button><button id="eundo">Undo</button><button id="ecancel">Cancel</button><button id="edone">Done</button></div><p>Drag a box over the area.</p><div id="estage"><canvas id="ecan"></canvas><div id="ebox" class="hide"></div></div></div>
 <main><div id="panetabs"><input id="search" type="search" placeholder="Search all pages" aria-label="Search all pages"><div class="ptabs"><button id="ppages" class="on">Pages</button><button id="pheads">Headings</button><button id="ptodo">To-dos</button><button id="pmeet">Meetings</button></div></div><div id="heads" class="hide"></div>
 <nav><div class="bar"><button id="newFolder">+ Folder</button><button id="newSub">+ Subfolder</button><button id="renFolder">Rename</button><button id="moveFolder">Move</button><button id="delFolder">Delete</button></div><div id="tree"></div></nav>
 <section id="list"><div class="bar"><button id="newPage">+ Page</button></div><div id="pages"></div></section>
@@ -349,7 +357,7 @@ function openPage(id){
   $('editor').style.visibility=p?'visible':'hidden';
   $('fav').classList.toggle('faved',!!(p&&p.fav));
   document.querySelector('main').classList.toggle('editing',!!p);
-  drawList();drawShapes();drawHeads();drawDate();drawMeta();if(!p)document.body.classList.remove('more');
+  drawList();drawShapes();drawHeads();drawDate();drawMeta();if(!p&&!document.body.classList.contains('pin'))document.body.classList.remove('more');
 }
 function pick(id){folder=id;$('search').value='';drawTree();openPage(null);}
 async function addFolder(parent){
@@ -394,7 +402,7 @@ $('fav').onclick=()=>{const p=current();if(p){p.fav=!p.fav;save();openPage(page)
 $('delPage').onclick=async()=>{if(await modal('confirm','Delete this page?')){data.pages=data.pages.filter(p=>p.id!==page);save();openPage(null);}};
 $('back').onclick=()=>openPage(null);
 $('search').oninput=drawList;
-const theme=()=>{document.body.classList.toggle('dark',!!data.dark);document.querySelector('meta[name=theme-color]').content=data.dark?'#151515':'#4453b8';};
+const theme=()=>{document.body.classList.toggle('dark',!!data.dark);document.querySelector('meta[name=theme-color]').content=data.dark?'#151515':'#f6f6f9';document.documentElement.style.background=data.dark?'#151515':'#f6f6f9';document.documentElement.style.colorScheme=data.dark?'dark':'light';};
 $('theme').onclick=()=>{data.dark=!data.dark;theme();save();};
 $('backup').onclick=async()=>{
   const recordings={};
@@ -634,8 +642,24 @@ $('style').onchange=e=>{const v=e.target.value;e.target.value='';if(v)format('fo
 for(const id of['mcheck','madd','mcolor'])$(id).onmousedown=e=>e.preventDefault();
 $('mcheck').onclick=()=>$('check').click();
 const more=t=>{document.activeElement.blur();document.body.classList.add('more');tab(t);};
-const closeSheet=()=>document.body.classList.remove('more');
-$('shade').onclick=$('grip').onclick=closeSheet;
+let sheetPref={h:55,pin:false};
+try{sheetPref={...sheetPref,...JSON.parse(localStorage.getItem('notebook-sheet'))};}catch(e){}
+const closeSheet=()=>{if(!sheetPref.pin)document.body.classList.remove('more');};
+function setSheet(){
+  sheetPref.h=Math.min(88,Math.max(22,+sheetPref.h||55));
+  document.body.style.setProperty('--sheet',sheetPref.h+'dvh');
+  document.body.classList.toggle('pin',!!sheetPref.pin);$('spin').classList.toggle('on',!!sheetPref.pin);$('spin').setAttribute('aria-pressed',!!sheetPref.pin);
+  try{localStorage.setItem('notebook-sheet',JSON.stringify(sheetPref));}catch(e){}
+}
+$('spin').onclick=()=>{sheetPref.pin=!sheetPref.pin;setSheet();};
+$('sclose').onclick=()=>document.body.classList.remove('more');
+let dragging=false;
+$('grip').onpointerdown=e=>{dragging=true;$('grip').setPointerCapture(e.pointerId);};
+$('grip').onpointermove=e=>{if(dragging){sheetPref.h=(innerHeight-e.clientY)/innerHeight*100;setSheet();}};
+$('grip').onpointerup=$('grip').onpointercancel=()=>dragging=false;
+$('grip').onkeydown=e=>{const d={ArrowUp:8,ArrowDown:-8}[e.key];if(d){e.preventDefault();sheetPref.h+=d;setSheet();}};
+setSheet();
+$('shade').onclick=closeSheet;
 $('tools').addEventListener('click',e=>{if(e.target.closest('[data-go],[data-tool],[data-panel="Insert"] button,#todos,#popout,#print,#saveNow,#savePage,#saveCopy'))closeSheet();});
 $('madd').onclick=()=>more('Insert');$('mcolor').onclick=()=>more('Home');
 $('mmore').onclick=()=>more(current()?'Home':'File');
@@ -737,7 +761,7 @@ $('popout').onclick=async()=>{
   b.onpaste=e=>{e.preventDefault();d.execCommand('insertText',false,e.clipboardData.getData('text/plain'));};
   d.querySelectorAll('button').forEach(x=>{x.onmousedown=e=>e.preventDefault();x.onclick=()=>{b.focus();x.dataset.c?d.execCommand(x.dataset.c):d.execCommand('insertHTML',false,'<input type="checkbox">&nbsp;');changed();};});
 };
-for(const[sel,[d,cap]]of Object.entries({"#saveNow": ["M5 3h12l3 3v15H4V3zM8 3v6h8V3M8 21v-7h8v7", 1], "#saveCopy": ["M9 9h11v12H9zM5 15H4V3h11v2", 1], "#savePage": ["M6 3h9l4 4v14H6zM14 3v5h5M12 11v7M9 15l3 3 3-3", 1], "[data-go=\"newPage\"]": ["M6 3h9l4 4v14H6zM14 3v5h5M12 11v6M9 14h6", 1], "[data-go=\"newFolder\"]": ["M3 6h7l2 3h9v11H3zM12 12v5M9.5 14.5h5", 1], "[data-go=\"newSub\"]": ["M3 6h7l2 3h9v11H3zM8 12v3h8M14 13l2 2-2 2", 1], "[data-go=\"movePage\"]":["M6 3h9l4 4v14H6zM14 3v5h5M9 14h7M13 11l3 3-3 3", 1],"[data-go=\"moveFolder\"]":["M3 6h7l2 3h9v11H3zM8 14h8M13 11l3 3-3 3", 1],"[data-go=\"renFolder\"]": ["M4 20l1-5L16 4l4 4L9 19zM14 6l4 4", 1], "[data-go=\"delFolder\"]": ["M3 6h7l2 3h9v11H3zM9 12l6 6M15 12l-6 6", 1], "[data-go=\"delPage\"]": ["M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6", 1], "[data-go=\"backup\"]": ["M12 16V4M7 9l5-5 5 5M4 20h16", 1], "[data-go=\"import\"]": ["M12 4v12M7 11l5 5 5-5M4 20h16", 1], "#print": ["M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z", 1], "#tools [data-cmd=\"undo\"]": ["M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3", 0], "#tools [data-cmd=\"redo\"]": ["M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3", 0], "[data-color=\"\"]": ["M5 20L12 4l7 16M8 14h8", 0], "#mark": ["M4 21h16M7 14l8-10 4 3-8 10H7z", 0], "[data-cmd=\"justifyLeft\"]": ["M4 6h16M4 10h10M4 14h16M4 18h10", 0], "[data-cmd=\"justifyCenter\"]": ["M4 6h16M7 10h10M4 14h16M7 18h10", 0], "[data-cmd=\"justifyRight\"]": ["M4 6h16M10 10h10M4 14h16M10 18h10", 0], "[data-cmd=\"justifyFull\"]": ["M4 6h16M4 10h16M4 14h16M4 18h16", 0], "#tools [data-cmd=\"insertUnorderedList\"]": ["M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01", 0], "#tools [data-cmd=\"insertOrderedList\"]": ["M10 6h11M10 12h11M10 18h11M4 4l1-1v5M3 11h3l-3 4h3M3 17h3l-2 2c3 0 2 3-1 2", 0], "#check": ["M4 4h16v16H4zM8 12l3 3 5-6", 0], "#tags": ["M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01", 0], "#fav": ["M12 3l3 6 6 1-4.5 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z", 0], "#iTable": ["M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16", 1], "#iPicture": ["M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M16 9h.01", 1], "#iFile": ["M8 8v8a4 4 0 008 0V6a3 3 0 00-6 0v10a1 1 0 004 0V8", 1], "#iLink": ["M10 14l4-4M8 11l-3 3a3.5 3.5 0 005 5l3-3M16 13l3-3a3.5 3.5 0 00-5-5l-3 3", 1], "#iDate": ["M4 6h16v15H4zM4 11h16M8 3v5M16 3v5", 1], "#iMeeting": ["M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-7 12-7 12 0M16 6a3 3 0 010 5M17 15c3 0 4 2 4 5", 1], "#iIcon": ["M12 3a9 9 0 100 18 9 9 0 000-18zM8 14c2 3 6 3 8 0M9 9h.01M15 9h.01", 1], "#recVoice": ["M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11c0 9 14 9 14 0M12 18v4", 1], "#recScreen": ["M3 4h18v13H3zM8 21h8M12 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z", 1], "[data-tool=\"\"]": ["M9 3h6M9 21h6M12 3v18", 0], "[data-tool=\"pen\"]": ["M3 2v5h18V2M5 7l5 10.5h4L19 7M10.2 17.5V21a1.8 1.8 0 003.6 0v-3.5", 0], "[data-tool=\"line\"]": ["M5 19L19 5", 0], "[data-tool=\"arrow\"]": ["M5 19L19 5M9 5h10v10", 0], "[data-tool=\"box\"]": ["M4 6h16v12H4z", 0], "[data-tool=\"erase\"]": ["M8 20L3 15 14 4l7 7-9 9H8M9 9l7 7M12 20h9", 0], "#unshape": ["M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3", 0], "#popout": ["M13 4h7v7M20 4l-9 9M18 14v6H4V6h6", 1], "[data-go=\"theme\"]": ["M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M12 7h5M12 12h9M12 17h6", 1], "#panels": ["M3 4h18v16H3zM9 4v16", 1], "#zout": ["M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6M7 10h6", 1], "#zin": ["M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6M7 10h6M10 7v6", 1], "#todos": ["M3 6l2 2 3-4M3 15l2 2 3-4M11 6h10M11 15h10", 1]})){
+for(const[sel,[d,cap]]of Object.entries({"#saveNow": ["M5 3h12l3 3v15H4V3zM8 3v6h8V3M8 21v-7h8v7", 1], "#saveCopy": ["M9 9h11v12H9zM5 15H4V3h11v2", 1], "#savePage": ["M6 3h9l4 4v14H6zM14 3v5h5M12 11v7M9 15l3 3 3-3", 1], "[data-go=\"newPage\"]": ["M6 3h9l4 4v14H6zM14 3v5h5M12 11v6M9 14h6", 1], "[data-go=\"newFolder\"]": ["M3 6h7l2 3h9v11H3zM12 12v5M9.5 14.5h5", 1], "[data-go=\"newSub\"]": ["M3 6h7l2 3h9v11H3zM8 12v3h8M14 13l2 2-2 2", 1], "[data-go=\"movePage\"]":["M6 3h9l4 4v14H6zM14 3v5h5M9 14h7M13 11l3 3-3 3", 1],"[data-go=\"moveFolder\"]":["M3 6h7l2 3h9v11H3zM8 14h8M13 11l3 3-3 3", 1],"[data-go=\"renFolder\"]": ["M4 20l1-5L16 4l4 4L9 19zM14 6l4 4", 1], "[data-go=\"delFolder\"]": ["M3 6h7l2 3h9v11H3zM9 12l6 6M15 12l-6 6", 1], "[data-go=\"delPage\"]": ["M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6", 1], "[data-go=\"backup\"]": ["M12 16V4M7 9l5-5 5 5M4 20h16", 1], "[data-go=\"import\"]": ["M12 4v12M7 11l5 5 5-5M4 20h16", 1], "#print": ["M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z", 1], "#tools [data-cmd=\"undo\"]": ["M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3", 0], "#tools [data-cmd=\"redo\"]": ["M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3", 0], "[data-color=\"\"]": ["M5 20L12 4l7 16M8 14h8", 0], "#mark": ["M4 21h16M7 14l8-10 4 3-8 10H7z", 0], "[data-cmd=\"justifyLeft\"]": ["M4 6h16M4 10h10M4 14h16M4 18h10", 0], "[data-cmd=\"justifyCenter\"]": ["M4 6h16M7 10h10M4 14h16M7 18h10", 0], "[data-cmd=\"justifyRight\"]": ["M4 6h16M10 10h10M4 14h16M10 18h10", 0], "[data-cmd=\"justifyFull\"]": ["M4 6h16M4 10h16M4 14h16M4 18h16", 0], "#tools [data-cmd=\"insertUnorderedList\"]": ["M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01", 0], "#tools [data-cmd=\"insertOrderedList\"]": ["M10 6h11M10 12h11M10 18h11M4 4l1-1v5M3 11h3l-3 4h3M3 17h3l-2 2c3 0 2 3-1 2", 0], "#check": ["M4 4h16v16H4zM8 12l3 3 5-6", 0], "#tags": ["M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01", 0], "#fav": ["M12 3l3 6 6 1-4.5 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z", 0], "#iTable": ["M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16", 1], "#iShot": ["M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h6v6H9z", 1], "#iPicture": ["M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M16 9h.01", 1], "#iFile": ["M8 8v8a4 4 0 008 0V6a3 3 0 00-6 0v10a1 1 0 004 0V8", 1], "#iLink": ["M10 14l4-4M8 11l-3 3a3.5 3.5 0 005 5l3-3M16 13l3-3a3.5 3.5 0 00-5-5l-3 3", 1], "#iDate": ["M4 6h16v15H4zM4 11h16M8 3v5M16 3v5", 1], "#iMeeting": ["M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-7 12-7 12 0M16 6a3 3 0 010 5M17 15c3 0 4 2 4 5", 1], "#iIcon": ["M12 3a9 9 0 100 18 9 9 0 000-18zM8 14c2 3 6 3 8 0M9 9h.01M15 9h.01", 1], "#recVoice": ["M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11c0 9 14 9 14 0M12 18v4", 1], "#recScreen": ["M3 4h18v13H3zM8 21h8M12 9.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z", 1], "[data-tool=\"\"]": ["M9 3h6M9 21h6M12 3v18", 0], "[data-tool=\"pen\"]": ["M3 2v5h18V2M5 7l5 10.5h4L19 7M10.2 17.5V21a1.8 1.8 0 003.6 0v-3.5", 0], "[data-tool=\"line\"]": ["M5 19L19 5", 0], "[data-tool=\"arrow\"]": ["M5 19L19 5M9 5h10v10", 0], "[data-tool=\"box\"]": ["M4 6h16v12H4z", 0], "[data-tool=\"erase\"]": ["M8 20L3 15 14 4l7 7-9 9H8M9 9l7 7M12 20h9", 0], "#unshape": ["M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3", 0], "#popout": ["M13 4h7v7M20 4l-9 9M18 14v6H4V6h6", 1], "[data-go=\"theme\"]": ["M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M12 7h5M12 12h9M12 17h6", 1], "#panels": ["M3 4h18v16H3zM9 4v16", 1], "#zout": ["M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6M7 10h6", 1], "#zin": ["M10 3a7 7 0 100 14 7 7 0 000-14zM15 15l6 6M7 10h6M10 7v6", 1], "#todos": ["M3 6l2 2 3-4M3 15l2 2 3-4M11 6h10M11 15h10", 1]})){
   for(const b of document.querySelectorAll(sel.startsWith('#tools')?sel:'#tools '+sel)){
     const name=b.textContent.replace(/^[☐•]\s*|^1\.\s*/,'').trim()||b.getAttribute('aria-label')||({check:'Checkbox',fav:'Favorite'})[b.id]||'';
     const label=({'':'Type',undo:'Undo',redo:'Redo',insertUnorderedList:'Bullets',insertOrderedList:'Numbering'})[b.dataset.cmd??'x']||name||(b.dataset.tool===''?'Type':b.id==='fav'?'Favorite':'');
@@ -780,6 +804,62 @@ $('moveFolder').onclick=async()=>{
   const to=await modal('select','Move "'+f.name+'" into',list);if(!to)return;
   f.parent=to==='top'?null:to;delete f.draft;moved(to);
 };
+let etool='crop',hist=[],eDone=null,start=null;
+const can=$('ecan');
+const copy=(src,x=0,y=0,w=src.width,h=src.height)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,x,y,w,h,0,0,w,h);return c;};
+function show_(c){can.width=c.width;can.height=c.height;can.getContext('2d').drawImage(c,0,0);}
+function pickTool(t){etool=t;document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===t));}
+function editPicture(source,tool,done){hist=[];eDone=done;show_(source);pickTool(tool);$('edit').classList.remove('hide');}
+function closeEditor(){$('edit').classList.add('hide');$('ebox').classList.add('hide');hist=[];eDone=start=null;can.width=can.height=1;}
+// the change is made to the picture itself, so the hidden detail is not kept underneath
+function apply(x,y,w,h){
+  hist.push(copy(can));
+  if(etool==='crop')return show_(copy(can,x,y,w,h));
+  const g=can.getContext('2d');
+  if(etool==='black'){g.fillStyle='#000';return g.fillRect(x,y,w,h);}
+  const block=Math.max(18,Math.round(can.width/50)),small=document.createElement('canvas');
+  small.width=Math.max(1,Math.round(w/block));small.height=Math.max(1,Math.round(h/block));
+  small.getContext('2d').drawImage(can,x,y,w,h,0,0,small.width,small.height);
+  g.imageSmoothingEnabled=etool==='blur';g.imageSmoothingQuality='high';
+  g.drawImage(small,0,0,small.width,small.height,x,y,w,h);g.imageSmoothingEnabled=true;
+}
+const spot=e=>{const r=can.getBoundingClientRect(),k=(v,max)=>Math.min(max,Math.max(0,v));return[k(e.clientX-r.left,r.width),k(e.clientY-r.top,r.height)];};
+can.onpointerdown=e=>{can.setPointerCapture(e.pointerId);start=spot(e);};
+can.onpointermove=e=>{
+  if(!start)return;const[x,y]=spot(e),b=$('ebox').style;
+  b.left=Math.min(x,start[0])+'px';b.top=Math.min(y,start[1])+'px';b.width=Math.abs(x-start[0])+'px';b.height=Math.abs(y-start[1])+'px';$('ebox').classList.remove('hide');
+};
+can.onpointerup=e=>{
+  if(!start)return;const[x,y]=spot(e),k=can.width/can.getBoundingClientRect().width;
+  const r=[Math.min(x,start[0]),Math.min(y,start[1]),Math.abs(x-start[0]),Math.abs(y-start[1])].map(v=>Math.round(v*k));
+  start=null;$('ebox').classList.add('hide');if(r[2]>4&&r[3]>4)apply(...r);
+};
+can.onpointercancel=()=>{start=null;$('ebox').classList.add('hide');};
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>pickTool(b.dataset.e));
+$('eundo').onclick=()=>{if(hist.length)show_(hist.pop());};
+$('ecancel').onclick=closeEditor;
+$('edone').onclick=()=>{const done=eDone,url=can.toDataURL('image/jpeg',.85);closeEditor();done?.(url);};
+$('iShot').onclick=async()=>{
+  if(!ready())return;
+  if(!navigator.mediaDevices?.getDisplayMedia)return alert('This device does not allow screen capture. Take a screenshot with its buttons, then add it with Insert → Picture and tap it to edit.');
+  const id=page;let stream;
+  try{
+    stream=await navigator.mediaDevices.getDisplayMedia({video:true});
+    const v=document.createElement('video');v.muted=true;v.srcObject=stream;await v.play();
+    await new Promise(r=>setTimeout(r,400));
+    const k=Math.min(1,1600/v.videoWidth),c=document.createElement('canvas');
+    c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    editPicture(c,'crop',url=>{if(page===id)put(`<img src="${url}" alt="">`);else alert('The page changed, so the screenshot was not added.');});
+  }catch(x){alert('No screenshot was taken.');}
+  finally{stream?.getTracks().forEach(t=>t.stop());}
+};
+// tap a picture to hide details or crop it (icons are left alone)
+$('body').addEventListener('click',async e=>{
+  const img=e.target;if(img.tagName!=='IMG'||img.getAttribute('alt')!=='')return;
+  document.activeElement.blur();
+  const i=new Image();i.src=img.src;await i.decode();
+  editPicture(i,'pixel',url=>{if(img.isConnected){img.src=url;edit();}});
+});
 tab('Home');
 load();theme();pick(data.folders[0]?.id||null);
 // pages left unnamed when the app closed: ask about them now
